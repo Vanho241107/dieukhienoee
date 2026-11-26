@@ -1,0 +1,1595 @@
+[
+{
+  "model": "core.line",
+  "pk": 3,
+  "fields": {
+    "code": "L01",
+    "name": "Chuyền 1",
+    "is_active": true
+  }
+},
+{
+  "model": "core.line",
+  "pk": 4,
+  "fields": {
+    "code": "L02",
+    "name": "Chuyền 2",
+    "is_active": true
+  }
+},
+{
+  "model": "core.machine",
+  "pk": 2,
+  "fields": {
+    "line": 3,
+    "code": "M01",
+    "name": "Máy 1",
+    "is_active": true
+  }
+},
+{
+  "model": "core.machine",
+  "pk": 3,
+  "fields": {
+    "line": 3,
+    "code": "M02",
+    "name": "Máy 2",
+    "is_active": true
+  }
+},
+{
+  "model": "core.machine",
+  "pk": 4,
+  "fields": {
+    "line": 4,
+    "code": "M03",
+    "name": "Máy 3",
+    "is_active": true
+  }
+},
+{
+  "model": "core.shift",
+  "pk": 1,
+  "fields": {
+    "name": "Ca sáng",
+    "start_time": "06:00:00",
+    "end_time": "14:00:00",
+    "planned_break_min": 30
+  }
+},
+{
+  "model": "core.shift",
+  "pk": 2,
+  "fields": {
+    "name": "Ca chiều",
+    "start_time": "14:00:00",
+    "end_time": "22:00:00",
+    "planned_break_min": 30
+  }
+},
+{
+  "model": "core.product",
+  "pk": 1,
+  "fields": {
+    "code": "P01",
+    "name": "Sản phẩm A"
+  }
+},
+{
+  "model": "core.product",
+  "pk": 2,
+  "fields": {
+    "code": "P02",
+    "name": "Sản phẩm B"
+  }
+},
+{
+  "model": "core.machineproductspec",
+  "pk": 1,
+  "fields": {
+    "machine": 2,
+    "product": 1,
+    "ideal_cycle_time_sec": "12.50"
+  }
+},
+{
+  "model": "core.machineproductspec",
+  "pk": 3,
+  "fields": {
+    "machine": 4,
+    "product": 2,
+    "ideal_cycle_time_sec": "10.00"
+  }
+},
+{
+  "model": "core.machineproductspec",
+  "pk": 4,
+  "fields": {
+    "machine": 3,
+    "product": 2,
+    "ideal_cycle_time_sec": "10.00"
+  }
+},
+{
+  "model": "core.stopreason",
+  "pk": 1,
+  "fields": {
+    "code": "BT01",
+    "name": "Bảo trì định kỳ",
+    "is_planned": true
+  }
+},
+{
+  "model": "core.stopreason",
+  "pk": 2,
+  "fields": {
+    "code": "DM01",
+    "name": "Đổi mã hàng",
+    "is_planned": true
+  }
+},
+{
+  "model": "core.stopreason",
+  "pk": 3,
+  "fields": {
+    "code": "HM01",
+    "name": "Hỏng máy",
+    "is_planned": false
+  }
+},
+{
+  "model": "core.stopreason",
+  "pk": 4,
+  "fields": {
+    "code": "TV01",
+    "name": "Thiếu vật tư",
+    "is_planned": false
+  }
+},
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "admin",
+    "permissions": []
+  }
+},
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "giam sat",
+    "permissions": []
+  }
+},
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "nhap lieu",
+    "permissions": [
+      [
+        "view_line",
+        "core",
+        "line"
+      ],
+      [
+        "view_machine",
+        "core",
+        "machine"
+      ],
+      [
+        "view_product",
+        "core",
+        "product"
+      ],
+      [
+        "add_productionrun",
+        "core",
+        "productionrun"
+      ],
+      [
+        "change_productionrun",
+        "core",
+        "productionrun"
+      ],
+      [
+        "delete_productionrun",
+        "core",
+        "productionrun"
+      ],
+      [
+        "view_productionrun",
+        "core",
+        "productionrun"
+      ],
+      [
+        "view_shift",
+        "core",
+        "shift"
+      ],
+      [
+        "add_stopevent",
+        "core",
+        "stopevent"
+      ],
+      [
+        "change_stopevent",
+        "core",
+        "stopevent"
+      ],
+      [
+        "view_stopevent",
+        "core",
+        "stopevent"
+      ],
+      [
+        "view_stopreason",
+        "core",
+        "stopreason"
+      ]
+    ]
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$H8L97Q06yssOWnMcURffgg$nIHLSxeNlw2vQ8Bs4cvIiahtFueaVxNY+Su0nuHPcCI=",
+    "last_login": "2026-11-26T09:52:25.110Z",
+    "is_superuser": true,
+    "username": "admin123@",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-22T08:44:41.824Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$GCENANH87GReCqoPKLCFHV$H2pMO5yqZJewDYOPv1dHSCGd8Wa3Uhv/GguGWIlByyg=",
+    "last_login": "2026-11-21T17:00:00Z",
+    "is_superuser": false,
+    "username": "giamsat01",
+    "first_name": "Ho",
+    "last_name": "Van",
+    "email": "hoh445727@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-22T09:19:21Z",
+    "groups": [],
+    "user_permissions": [
+      [
+        "view_line",
+        "core",
+        "line"
+      ],
+      [
+        "add_productionrun",
+        "core",
+        "productionrun"
+      ],
+      [
+        "change_productionrun",
+        "core",
+        "productionrun"
+      ],
+      [
+        "view_productionrun",
+        "core",
+        "productionrun"
+      ],
+      [
+        "add_stopevent",
+        "core",
+        "stopevent"
+      ],
+      [
+        "change_stopevent",
+        "core",
+        "stopevent"
+      ],
+      [
+        "view_stopevent",
+        "core",
+        "stopevent"
+      ]
+    ]
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$RgEKoyCfEImZRIqDSpJwk2$ed8e2sPVfhf80NND/Fco5wc5WG6xG7VOtlWpj2Htv9A=",
+    "last_login": "2026-11-23T08:41:23.451Z",
+    "is_superuser": false,
+    "username": "nhaplieu01",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-22T09:25:08Z",
+    "groups": [
+      [
+        "nhap lieu"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "uyi6u6c7x4ttp1tdd1dbnfbpldj03wqg",
+  "fields": {
+    "session_data": ".eJxVjDkOwjAQAP-yNbKysXGOkj5vsPawcQDFUpxUiL-jSCmgnRnNGwLtWw57jWuYFUZAuPwyJnnG5RD6oOVejJRlW2c2R2JOW81UNL5uZ_s3yFQzjMAYWb1lQVXshNUhNUjoWFm9ayWl1Ns0eLzaaLWzYtFTL441NtgO8PkCF1Q40A:1xWW9R:MazKZjpdc5tpaCr8L1fgBNKBoCxEOIZkXY_egRnUy1s",
+    "expire_date": "2026-12-10T09:52:25.115Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "yntzzdamg5szvff12uu7dueai04v87ba",
+  "fields": {
+    "session_data": ".eJxVjDEOgzAMAP_iuYoSguPA2J03INtJG9oKJAJT1b9XSAztene6N4y8b2Xca17HKUEPHi6_TFifeT5EevB8X4wu87ZOYo7EnLaaYUn5dT3bv0HhWqAHjNhYth2Ri5hjEHJe1bXaYaDGq7atzZGoQw6CHgMx36ymJJI9CcHnC7B4N1A:1xVPc3:1byvCiavs_wHGI7CFHAAv75f6KH-RqhSMUkWOMv32e4",
+    "expire_date": "2026-12-07T08:41:23.457Z"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2026-11-22T09:01:37.473Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "line"
+    ],
+    "object_id": "1",
+    "object_repr": "L01 - Chuyền 1",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2026-11-22T09:03:42.458Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "line"
+    ],
+    "object_id": "2",
+    "object_repr": "L02 - Chuyền 2",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 3,
+  "fields": {
+    "action_time": "2026-11-22T09:03:46.054Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "machine"
+    ],
+    "object_id": "1",
+    "object_repr": "M01 - Máy 1",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 4,
+  "fields": {
+    "action_time": "2026-11-22T09:06:25.297Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "machine"
+    ],
+    "object_id": "1",
+    "object_repr": "M01 - Máy 1",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 5,
+  "fields": {
+    "action_time": "2026-11-22T09:06:43.093Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "line"
+    ],
+    "object_id": "2",
+    "object_repr": "L02 - Chuyền 2",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 6,
+  "fields": {
+    "action_time": "2026-11-22T09:06:43.093Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "line"
+    ],
+    "object_id": "1",
+    "object_repr": "L01 - Chuyền 1",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 7,
+  "fields": {
+    "action_time": "2026-11-22T09:08:15.603Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "line"
+    ],
+    "object_id": "3",
+    "object_repr": "L01 - Chuyền 1",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 8,
+  "fields": {
+    "action_time": "2026-11-22T09:08:33.443Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "line"
+    ],
+    "object_id": "4",
+    "object_repr": "L02 - Chuyền 2",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 9,
+  "fields": {
+    "action_time": "2026-11-22T09:09:15.411Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "machine"
+    ],
+    "object_id": "2",
+    "object_repr": "M01 - Máy 1",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 10,
+  "fields": {
+    "action_time": "2026-11-22T09:09:42.907Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "machine"
+    ],
+    "object_id": "3",
+    "object_repr": "M02 - Máy 2",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 11,
+  "fields": {
+    "action_time": "2026-11-22T09:10:00.509Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "machine"
+    ],
+    "object_id": "4",
+    "object_repr": "M03 - Máy 3",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 12,
+  "fields": {
+    "action_time": "2026-11-22T09:11:36.454Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "shift"
+    ],
+    "object_id": "1",
+    "object_repr": "Ca sáng",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 13,
+  "fields": {
+    "action_time": "2026-11-22T09:12:27.495Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "shift"
+    ],
+    "object_id": "2",
+    "object_repr": "Ca chiều",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 14,
+  "fields": {
+    "action_time": "2026-11-22T09:13:07.145Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "product"
+    ],
+    "object_id": "1",
+    "object_repr": "P01 - Sản phẩm A",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 15,
+  "fields": {
+    "action_time": "2026-11-22T09:13:20.739Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "product"
+    ],
+    "object_id": "2",
+    "object_repr": "P02 - Sản phẩm B",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 16,
+  "fields": {
+    "action_time": "2026-11-22T09:14:08.997Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "machineproductspec"
+    ],
+    "object_id": "1",
+    "object_repr": "M01 - Máy 1 / P01 - Sản phẩm A: 4s",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 17,
+  "fields": {
+    "action_time": "2026-11-22T09:14:30.418Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "machineproductspec"
+    ],
+    "object_id": "1",
+    "object_repr": "M01 - Máy 1 / P01 - Sản phẩm A: 12.5s",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Ideal cycle time (gi\\u00e2y/s\\u1ea3n ph\\u1ea9m)\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 18,
+  "fields": {
+    "action_time": "2026-11-22T09:14:47.133Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "machineproductspec"
+    ],
+    "object_id": "2",
+    "object_repr": "M02 - Máy 2 / P01 - Sản phẩm A: 15s",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 19,
+  "fields": {
+    "action_time": "2026-11-22T09:15:02.567Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "machineproductspec"
+    ],
+    "object_id": "3",
+    "object_repr": "M03 - Máy 3 / P02 - Sản phẩm B: 10s",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 20,
+  "fields": {
+    "action_time": "2026-11-22T09:15:45.770Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "stopreason"
+    ],
+    "object_id": "1",
+    "object_repr": "Bảo trì định kỳ",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 21,
+  "fields": {
+    "action_time": "2026-11-22T09:16:03.489Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "stopreason"
+    ],
+    "object_id": "2",
+    "object_repr": "Đổi mã hàng",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 22,
+  "fields": {
+    "action_time": "2026-11-22T09:16:21.425Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "stopreason"
+    ],
+    "object_id": "3",
+    "object_repr": "Hỏng máy",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 23,
+  "fields": {
+    "action_time": "2026-11-22T09:16:40.249Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "stopreason"
+    ],
+    "object_id": "4",
+    "object_repr": "Thiếu vật tư",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 24,
+  "fields": {
+    "action_time": "2026-11-22T09:17:34.353Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "auth",
+      "group"
+    ],
+    "object_id": "1",
+    "object_repr": "admin",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 25,
+  "fields": {
+    "action_time": "2026-11-22T09:17:52.037Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "auth",
+      "group"
+    ],
+    "object_id": "2",
+    "object_repr": "giam sat",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 26,
+  "fields": {
+    "action_time": "2026-11-22T09:17:57.087Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "auth",
+      "group"
+    ],
+    "object_id": "3",
+    "object_repr": "nhap lieu",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 27,
+  "fields": {
+    "action_time": "2026-11-22T09:19:22.071Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "2",
+    "object_repr": "giamsat01",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 28,
+  "fields": {
+    "action_time": "2026-11-22T09:25:09.347Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "3",
+    "object_repr": "nhaplieu01",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 29,
+  "fields": {
+    "action_time": "2026-11-22T09:25:27.599Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "3",
+    "object_repr": "nhaplieu01",
+    "action_flag": 2,
+    "change_message": "[]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 30,
+  "fields": {
+    "action_time": "2026-11-22T09:26:31.078Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "2",
+    "object_repr": "giamsat01",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"First name\", \"Last name\", \"Email address\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 31,
+  "fields": {
+    "action_time": "2026-11-22T09:27:07.892Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "2",
+    "object_repr": "giamsat01",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Staff status\", \"Superuser status\", \"Last login\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 32,
+  "fields": {
+    "action_time": "2026-11-23T08:06:11.234Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "1",
+    "object_repr": "2026-11-23 | Ca sáng | M01 - Máy 1",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 33,
+  "fields": {
+    "action_time": "2026-11-23T08:08:22.841Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "2",
+    "object_repr": "2026-11-23 | Ca sáng | M02 - Máy 2",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 34,
+  "fields": {
+    "action_time": "2026-11-23T08:10:11.300Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "stopevent"
+    ],
+    "object_id": "1",
+    "object_repr": "M01 - Máy 1 dừng 09:00:00-09:25:00 (Hỏng máy)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 35,
+  "fields": {
+    "action_time": "2026-11-23T08:14:39.270Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "auth",
+      "group"
+    ],
+    "object_id": "3",
+    "object_repr": "nhap lieu",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Permissions\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 36,
+  "fields": {
+    "action_time": "2026-11-23T08:18:06.793Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "3",
+    "object_repr": "nhaplieu01",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Staff status\", \"Groups\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 37,
+  "fields": {
+    "action_time": "2026-11-23T08:22:23.988Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "auth",
+      "group"
+    ],
+    "object_id": "3",
+    "object_repr": "nhap lieu",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Permissions\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 38,
+  "fields": {
+    "action_time": "2026-11-23T08:25:16.448Z",
+    "user": [
+      "nhaplieu01"
+    ],
+    "content_type": [
+      "core",
+      "stopevent"
+    ],
+    "object_id": "2",
+    "object_repr": "M02 - Máy 2 dừng 09:00:00-09:25:00 (Hỏng máy)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 39,
+  "fields": {
+    "action_time": "2026-11-23T08:28:44.632Z",
+    "user": [
+      "nhaplieu01"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "3",
+    "object_repr": "2026-11-23 | Ca sáng | M02 - Máy 2",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 40,
+  "fields": {
+    "action_time": "2026-11-23T08:29:52.816Z",
+    "user": [
+      "nhaplieu01"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "1",
+    "object_repr": "2026-11-23 | Ca sáng | M01 - Máy 1",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 41,
+  "fields": {
+    "action_time": "2026-11-23T08:29:52.816Z",
+    "user": [
+      "nhaplieu01"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "2",
+    "object_repr": "2026-11-23 | Ca sáng | M02 - Máy 2",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 42,
+  "fields": {
+    "action_time": "2026-11-23T08:30:14.730Z",
+    "user": [
+      "nhaplieu01"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "4",
+    "object_repr": "2026-11-22 | Ca sáng | M02 - Máy 2",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 43,
+  "fields": {
+    "action_time": "2026-11-23T08:31:00.036Z",
+    "user": [
+      "nhaplieu01"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "4",
+    "object_repr": "2026-11-22 | Ca sáng | M02 - Máy 2",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 44,
+  "fields": {
+    "action_time": "2026-11-23T08:34:22.895Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "auth",
+      "user"
+    ],
+    "object_id": "2",
+    "object_repr": "giamsat01",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Superuser status\", \"User permissions\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 45,
+  "fields": {
+    "action_time": "2026-11-25T01:18:15.183Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "5",
+    "object_repr": "2026-11-25 | Ca sáng | M02 - Máy 2",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 46,
+  "fields": {
+    "action_time": "2026-11-25T01:19:58.474Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "machineproductspec"
+    ],
+    "object_id": "2",
+    "object_repr": "M02 - Máy 2 / P01 - Sản phẩm A: 10s",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Ideal cycle time (gi\\u00e2y/s\\u1ea3n ph\\u1ea9m)\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 47,
+  "fields": {
+    "action_time": "2026-11-25T01:22:50.552Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "machineproductspec"
+    ],
+    "object_id": "4",
+    "object_repr": "M02 - Máy 2 / P02 - Sản phẩm B: 10s",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 48,
+  "fields": {
+    "action_time": "2026-11-25T01:24:42.286Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "6",
+    "object_repr": "2026-11-25 | Ca sáng | M03 - Máy 3",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 49,
+  "fields": {
+    "action_time": "2026-11-25T01:25:10.685Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "machineproductspec"
+    ],
+    "object_id": "2",
+    "object_repr": "M02 - Máy 2 / P01 - Sản phẩm A: 10.00s",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 50,
+  "fields": {
+    "action_time": "2026-11-26T09:02:31.466Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "7",
+    "object_repr": "2026-11-26 | Ca sáng | M01 - Máy 1",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 51,
+  "fields": {
+    "action_time": "2026-11-26T09:03:21.307Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "8",
+    "object_repr": "2026-11-26 | Ca chiều | M02 - Máy 2",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 52,
+  "fields": {
+    "action_time": "2026-11-26T09:03:49.545Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "7",
+    "object_repr": "2026-11-26 | Ca sáng | M01 - Máy 1",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 53,
+  "fields": {
+    "action_time": "2026-11-26T09:03:49.545Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "8",
+    "object_repr": "2026-11-26 | Ca chiều | M02 - Máy 2",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 54,
+  "fields": {
+    "action_time": "2026-11-26T09:04:58.947Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "stopevent"
+    ],
+    "object_id": "3",
+    "object_repr": "M01 - Máy 1 dừng 09:00:00-09:25:00 (Bảo trì định kỳ)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 55,
+  "fields": {
+    "action_time": "2026-11-26T09:05:30.820Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "stopevent"
+    ],
+    "object_id": "3",
+    "object_repr": "M01 - Máy 1 dừng 09:00:00-09:25:00 (Bảo trì định kỳ)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 56,
+  "fields": {
+    "action_time": "2026-11-26T09:05:30.820Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "stopevent"
+    ],
+    "object_id": "2",
+    "object_repr": "M02 - Máy 2 dừng 09:00:00-09:25:00 (Hỏng máy)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 57,
+  "fields": {
+    "action_time": "2026-11-26T09:05:30.820Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "stopevent"
+    ],
+    "object_id": "1",
+    "object_repr": "M01 - Máy 1 dừng 09:00:00-09:25:00 (Hỏng máy)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 58,
+  "fields": {
+    "action_time": "2026-11-26T09:05:45.324Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "stopevent"
+    ],
+    "object_id": "4",
+    "object_repr": "M01 - Máy 1 dừng 09:00:00-22:00:00 (Hỏng máy)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 59,
+  "fields": {
+    "action_time": "2026-11-26T09:06:19.065Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "stopevent"
+    ],
+    "object_id": "4",
+    "object_repr": "M01 - Máy 1 dừng 09:00:00-22:00:00 (Hỏng máy)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Ng\\u00e0y s\\u1ea3n xu\\u1ea5t\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 60,
+  "fields": {
+    "action_time": "2026-11-26T09:08:11.624Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "9",
+    "object_repr": "2026-11-26 | Ca sáng | M01 - Máy 1",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 61,
+  "fields": {
+    "action_time": "2026-11-26T09:08:57.616Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "9",
+    "object_repr": "2026-11-26 | Ca sáng | M01 - Máy 1",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"T\\u1ed5ng s\\u1ea3n l\\u01b0\\u1ee3ng (c\\u00e1i)\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 62,
+  "fields": {
+    "action_time": "2026-11-26T09:09:56.139Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "stopevent"
+    ],
+    "object_id": "4",
+    "object_repr": "M01 - Máy 1 dừng 09:00:00-22:00:00 (Hỏng máy)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 63,
+  "fields": {
+    "action_time": "2026-11-26T09:21:23.074Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "stopevent"
+    ],
+    "object_id": "5",
+    "object_repr": "M01 - Máy 1 dừng 06:00:00-09:25:00 (Hỏng máy)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 64,
+  "fields": {
+    "action_time": "2026-11-26T09:23:01.420Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "9",
+    "object_repr": "2026-11-26 | Ca sáng | M01 - Máy 1",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 65,
+  "fields": {
+    "action_time": "2026-11-26T09:23:01.421Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "5",
+    "object_repr": "2026-11-25 | Ca sáng | M02 - Máy 2",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 66,
+  "fields": {
+    "action_time": "2026-11-26T09:23:01.421Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "6",
+    "object_repr": "2026-11-25 | Ca sáng | M03 - Máy 3",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 67,
+  "fields": {
+    "action_time": "2026-11-26T09:23:01.421Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "3",
+    "object_repr": "2026-11-23 | Ca sáng | M02 - Máy 2",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 68,
+  "fields": {
+    "action_time": "2026-11-26T09:23:22.155Z",
+    "user": [
+      "admin123@"
+    ],
+    "content_type": [
+      "core",
+      "productionrun"
+    ],
+    "object_id": "10",
+    "object_repr": "2026-11-26 | Ca chiều | M02 - Máy 2",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "core.stopevent",
+  "pk": 5,
+  "fields": {
+    "machine": 2,
+    "shift": 1,
+    "date": "2026-11-25",
+    "reason": 3,
+    "start_time": "06:00:00",
+    "end_time": "09:25:00",
+    "note": "",
+    "created_by": [
+      "admin123@"
+    ]
+  }
+},
+{
+  "model": "core.productionrun",
+  "pk": 10,
+  "fields": {
+    "date": "2026-11-26",
+    "shift": 2,
+    "machine": 3,
+    "product": 2,
+    "total_count": 90,
+    "defect_count": 39,
+    "note": "",
+    "created_by": [
+      "admin123@"
+    ],
+    "created_at": "2026-11-26T09:23:22.151Z"
+  }
+}
+]
