@@ -127,3 +127,5 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+X_FRAME_OPTIONS = "ALLOWALL"
+DASHBOARD_KEY = "doi-ma-nay-thanh-chuoi-dai-bi-mat-123xyz"

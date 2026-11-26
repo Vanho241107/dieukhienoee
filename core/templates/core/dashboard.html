@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bảng điều khiển OEE</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#0f172a;color:#e2e8f0}
+  header{display:flex;justify-content:space-between;padding:16px 32px;background:#1e293b}
+  h1{margin:0;font-size:28px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:24px 32px}
+  .card{background:#1e293b;border-radius:12px;padding:20px;text-align:center}
+  .card .v{font-size:56px;font-weight:700}
+  .card .l{font-size:18px;color:#94a3b8}
+  .grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;padding:0 32px 24px}
+  .box{background:#1e293b;border-radius:12px;padding:16px}
+  table{width:100%;border-collapse:collapse;font-size:18px}
+  th,td{padding:8px;text-align:center;border-bottom:1px solid #334155}
+  .good{color:#4ade80}.mid{color:#facc15}.bad{color:#f87171}
+</style>
+</head>
+<body>
+<header><h1>Bảng điều khiển OEE</h1>
+<div><input type="date" id="pick"> <span id="day"></span></div></header>
+<div class="cards">
+  <div class="card"><div class="v" id="oee">-</div><div class="l">OEE</div></div>
+  <div class="card"><div class="v" id="a">-</div><div class="l">Availability</div></div>
+  <div class="card"><div class="v" id="p">-</div><div class="l">Performance</div></div>
+  <div class="card"><div class="v" id="q">-</div><div class="l">Quality</div></div>
+</div>
+<div class="grid">
+  <div class="box"><canvas id="chartOee" height="110"></canvas></div>
+  <div class="box"><canvas id="chartStop" height="220"></canvas></div>
+</div>
+<div style="padding:0 32px 32px"><div class="box">
+  <table><thead><tr><th>Máy</th><th>Chuyền</th><th>Ca</th><th>Sản phẩm</th>
+  <th>Sản lượng</th><th>Lỗi</th><th>A%</th><th>P%</th><th>Q%</th><th>OEE%</th></tr></thead>
+  <tbody id="rows"></tbody></table>
+</div></div>
+<script>
+let c1, c2;
+const cls = v => v >= 85 ? "good" : v >= 60 ? "mid" : "bad";
+async function load(){
+  try{
+   const pick = document.getElementById("pick").value;
+   const key = "{{ key|default:'' }}";
+   const base = key ? "/dashboard/view/data/?key=" + key + "&" : "/dashboard/data/?";
+   const url = base + (pick ? "date=" + pick : "");
+   const d = await (await fetch(url)).json();
+    document.getElementById("day").textContent = "Ngày " + d.day;
+    for (const k of ["oee","a","p","q"]){
+      const el = document.getElementById(k);
+      el.textContent = d.summary[k] + "%";
+      el.className = "v " + cls(d.summary[k]);
+    }
+    document.getElementById("rows").innerHTML = d.rows.map(r =>
+      `<tr><td>${r.machine}</td><td>${r.line}</td><td>${r.shift}</td><td>${r.product}</td>
+       <td>${r.total}</td><td>${r.defect}</td><td>${r.a}</td><td>${r.p}</td><td>${r.q}</td>
+       <td class="${cls(r.oee)}">${r.oee}</td></tr>`).join("");
+    const labels = d.rows.map(r => r.machine + " (" + r.shift + ")");
+    if (c1) c1.destroy(); if (c2) c2.destroy();
+    c1 = new Chart(document.getElementById("chartOee"), {type:"bar",
+      data:{labels, datasets:[{label:"OEE %", data:d.rows.map(r=>r.oee), backgroundColor:"#38bdf8"}]},
+      options:{scales:{y:{min:0,max:100}}}});
+    c2 = new Chart(document.getElementById("chartStop"), {type:"doughnut",
+      data:{labels:d.top_stops.map(s=>s[0]),
+            datasets:[{data:d.top_stops.map(s=>s[1])}]},
+      options:{plugins:{title:{display:true,text:"Top lý do dừng (phút)"}}}});
+  }catch(e){ console.error(e); }
+}
+load(); setInterval(load, 30000);
+document.getElementById("pick").addEventListener("change", load);
+</script>
+</body></html>
