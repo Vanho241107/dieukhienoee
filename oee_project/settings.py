@@ -129,3 +129,4 @@ MAILERS = {
 }
 X_FRAME_OPTIONS = "ALLOWALL"
 DASHBOARD_KEY = "doi-ma-nay-thanh-chuoi-dai-bi-mat-123xyz"
+LOGIN_URL = "/admin/login/"
