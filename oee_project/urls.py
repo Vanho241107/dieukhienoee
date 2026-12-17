@@ -6,5 +6,6 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("", RedirectView.as_view(url="/dashboard/", permanent=False)),
     path("", include("core.urls")),
+    path("i18n/", include("django.conf.urls.i18n")),
 ]
 LOGIN_URL = "/admin/login/"

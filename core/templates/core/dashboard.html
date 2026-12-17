@@ -20,21 +20,21 @@
 </style>
 </head>
 <body>
-<header><h1>Bảng điều khiển OEE</h1>
+<header><h1>Bảng điều khiển OEE / OEE看板</h1>
 <div><input type="date" id="pick"> <span id="day"></span></div></header>
 <div class="cards">
   <div class="card"><div class="v" id="oee">-</div><div class="l">OEE</div></div>
-  <div class="card"><div class="v" id="a">-</div><div class="l">Availability</div></div>
-  <div class="card"><div class="v" id="p">-</div><div class="l">Performance</div></div>
-  <div class="card"><div class="v" id="q">-</div><div class="l">Quality</div></div>
+  <div class="card"><div class="v" id="a">-</div><div class="l">Availability / 可用率</div></div>
+  <div class="card"><div class="v" id="p">-</div><div class="l">Performance / 性能率</div></div>
+  <div class="card"><div class="v" id="q">-</div><div class="l">Quality / 良品率</div></div>
 </div>
 <div class="grid">
   <div class="box"><canvas id="chartOee" height="110"></canvas></div>
   <div class="box"><canvas id="chartStop" height="220"></canvas></div>
 </div>
 <div style="padding:0 32px 32px"><div class="box">
-  <table><thead><tr><th>Máy</th><th>Chuyền</th><th>Ca</th><th>Sản phẩm</th>
-  <th>Sản lượng</th><th>Lỗi</th><th>A%</th><th>P%</th><th>Q%</th><th>OEE%</th></tr></thead>
+  <table><thead><tr><th>Máy / 机器</th><th>Chuyền / 生产线</th><th>Ca / 班次</th><th>Sản phẩm / 产品</th>
+  <th>Sản lượng / 产量</th><th>Lỗi / 不良</th><th>A% 可用</th><th>P% 性能</th><th>Q% 良品</th><th>OEE%</th></tr></thead>
   <tbody id="rows"></tbody></table>
 </div></div>
 <script>
@@ -47,7 +47,7 @@ async function load(){
    const base = key ? "/dashboard/view/data/?key=" + key + "&" : "/dashboard/data/?";
    const url = base + (pick ? "date=" + pick : "");
    const d = await (await fetch(url)).json();
-    document.getElementById("day").textContent = "Ngày " + d.day;
+    document.getElementById("day").textContent ="Ngày / 日期 " + d.day;
     for (const k of ["oee","a","p","q"]){
       const el = document.getElementById(k);
       el.textContent = d.summary[k] + "%";
@@ -65,7 +65,7 @@ async function load(){
     c2 = new Chart(document.getElementById("chartStop"), {type:"doughnut",
       data:{labels:d.top_stops.map(s=>s[0]),
             datasets:[{data:d.top_stops.map(s=>s[1])}]},
-      options:{plugins:{title:{display:true,text:"Top lý do dừng (phút)"}}}});
+      options:{plugins:{title:{display:true,text:"Top lý do dừng (phút) / 停机原因排行（分钟）"}}}});
   }catch(e){ console.error(e); }
 }
 load(); setInterval(load, 30000);
