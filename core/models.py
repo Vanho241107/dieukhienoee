@@ -132,6 +132,7 @@ class StopEvent(models.Model):
                                verbose_name="Lý do dừng / 停机原因")
     start_time = models.TimeField("Giờ bắt đầu dừng / 停机开始时间")
     end_time = models.TimeField("Giờ chạy lại / 恢复运行时间")
+    send_alert = models.BooleanField("Gửi email cảnh báo / 发送邮件警报", default=False)
     note = models.CharField("Ghi chú / 备注", max_length=200, blank=True)
     created_by = models.ForeignKey(
         "auth.User", on_delete=models.PROTECT, null=True, blank=True,

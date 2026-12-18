@@ -8,6 +8,7 @@ def _email(msg):
     to = os.environ.get("ALERT_EMAILS")
     sender = os.environ.get("ALERT_FROM", "onboarding@resend.dev")
     if not (key and to):
+        print("[notify] THIEU RESEND_API_KEY hoac ALERT_EMAILS")
         return
     r = requests.post(
         "https://api.resend.com/emails",
@@ -20,6 +21,7 @@ def _email(msg):
         },
         timeout=10,
     )
+    print(f"[notify] Resend tra ve {r.status_code}: {r.text[:200]}")
     r.raise_for_status()
 
 

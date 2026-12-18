@@ -7,7 +7,8 @@ from .notify import notify
 
 @receiver(post_save, sender=StopEvent)
 def stop_alert(sender, instance, created, **kwargs):
-    if created and not instance.reason.is_planned:
+    print("[signals] StopEvent, created =", created, ", send_alert =", instance.send_alert)
+    if created and instance.send_alert:
         notify(
             f"Máy {instance.machine} dừng / 停机\n"
             f"Lý do / 原因: {instance.reason}\n"
